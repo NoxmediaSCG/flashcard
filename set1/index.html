@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards | Ciudadanía Americana 2026-2027 | Easy Edu Publishing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --navy-light: #1A2D6B;
+    --red: #B22234;
+    --red-light: #C93B4D;
+    --gold: #C9A84C;
+    --white: #FFFFFF;
+    --off-white: #F4F1EB;
+    --gray-light: #E8E4DC;
+    --text-dark: #1A1207;
+    --star-color: #C9A84C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background-color: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 30px,
+      rgba(255,255,255,0.02) 30px,
+      rgba(255,255,255,0.02) 31px
+    );
+  }
+
+  .header-top {
+    background: var(--red);
+    text-align: center;
+    padding: 6px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 24px 24px;
+    position: relative;
+    z-index: 1;
+    gap: 6px;
+  }
+
+  .publisher-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.1;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  .book-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+  }
+
+  .header-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 16px auto;
+    width: 120px;
+  }
+
+  /* ── CONTROLS ── */
+  .controls-wrap {
+    background: var(--navy);
+    border-bottom: 3px solid var(--red);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-nav {
+    background: var(--navy-light);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-nav:hover { background: rgba(255,255,255,0.15); }
+  .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--red-light); }
+
+  .btn-gold {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .btn-gold:hover, .btn-gold.active { background: var(--gold); color: var(--navy); }
+
+  .progress-display {
+    font-family: 'Barlow Condensed', sans-serif;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    min-width: 90px;
+    text-align: center;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: var(--navy-light);
+    height: 3px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  /* ── MAIN AREA ── */
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* ── CARD SCENE ── */
+  .card-scene {
+    perspective: 1200px;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto 30px;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .card-scene.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(13,27,62,0.18), 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .card-front {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+  }
+
+  .card-back {
+    background: var(--navy);
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+
+  /* Front face content */
+  .card-header-strip {
+    background: var(--navy);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.55);
+    font-weight: 600;
+  }
+
+  .star-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  .card-body {
+    padding: 32px 28px;
+  }
+
+  .lang-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .question-en {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .divider-line {
+    border: none;
+    border-top: 1px solid var(--gray-light);
+    margin: 20px 0;
+  }
+
+  .question-es {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(0.9rem, 2vw, 1.08rem);
+    font-style: italic;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .card-hint {
+    text-align: center;
+    padding: 14px 20px;
+    border-top: 1px solid var(--gray-light);
+    background: var(--off-white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: #999;
+    font-weight: 600;
+  }
+
+  /* Back face content */
+  .card-back-header {
+    background: var(--red);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .answer-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+  }
+
+  .card-back-body {
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-back-body::before {
+    content: '★';
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    font-size: 120px;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+
+  .answer-en {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .answer-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin: 20px 0;
+  }
+
+  .answer-es {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+  }
+
+  /* ── KEYBOARD NAV ── */
+  .key-hint {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #aaa;
+    margin-top: 10px;
+  }
+
+  kbd {
+    background: #e0ddd5;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 0.68rem;
+    color: #666;
+    font-family: monospace;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 500px) {
+    .controls-wrap { gap: 7px; padding: 10px 12px; }
+    .btn { padding: 7px 12px; font-size: 0.76rem; }
+    .card-body { padding: 22px 18px; }
+    .card-back-body { padding: 22px 18px; }
+    .key-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">NUEVO EXAMEN USCIS 2026 – 2027 &nbsp;·&nbsp; 128 PREGUNTAS OFICIALES</div>
+  <div class="header-main">
+    <span class="publisher-name">Easy Edu Publishing</span>
+    <h1 class="book-title">Ciudadanía Americana</h1>
+    <div class="header-divider"></div>
+    <span class="book-subtitle">FLASHCARDS DIGITALES &nbsp;·&nbsp; INGLÉS / ESPAÑOL</span>
+  </div>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+</div>
+
+<div class="controls-wrap">
+  <button class="btn btn-nav" id="btnPrev" onclick="navigate(-1)" disabled>◀ PREV</button>
+  <span class="progress-display" id="progressText">1 / 128</span>
+  <button class="btn btn-nav" id="btnNext" onclick="navigate(1)">NEXT ▶</button>
+  <button class="btn btn-primary" onclick="shuffle()">⇌ SHUFFLE</button>
+  <button class="btn btn-gold" id="btn6520" onclick="toggle6520()">★ 65/20</button>
+</div>
+
+<main>
+  <div class="card-scene" id="cardScene" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+
+      <!-- FRONT -->
+      <div class="card-face card-front">
+        <div class="card-header-strip">
+          <span class="card-number" id="cardNum">#1</span>
+          <span class="star-badge" id="starBadge" style="display:none">★ 65/20</span>
+        </div>
+        <div class="card-body">
+          <span class="lang-label" style="color:#B22234;">EN — ENGLISH</span>
+          <div class="question-en" id="questionEn"></div>
+          <hr class="divider-line">
+          <span class="lang-label" style="color:#1A2D6B;">ES — ESPAÑOL</span>
+          <div class="question-es" id="questionEs"></div>
+        </div>
+        <div class="card-hint">TAP / CLICK TO REVEAL ANSWER</div>
+      </div>
+
+      <!-- BACK -->
+      <div class="card-face card-back">
+        <div class="card-back-header">
+          <span class="answer-label">RESPUESTA / ANSWER</span>
+          <span class="card-number" id="cardNumBack" style="color:rgba(255,255,255,0.45)"></span>
+        </div>
+        <div class="card-back-body">
+          <span class="lang-label" style="color:rgba(201,168,76,0.8);">EN — ENGLISH</span>
+          <div class="answer-en" id="answerEn"></div>
+          <hr class="answer-divider">
+          <span class="lang-label" style="color:rgba(255,255,255,0.45);">ES — ESPAÑOL</span>
+          <div class="answer-es" id="answerEs"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <p class="key-hint">
+    <kbd>←</kbd> <kbd>→</kbd> per navigare &nbsp;&nbsp; <kbd>Space</kbd> per girare la carta
+  </p>
+</main>
+
+<footer>
+  © Easy Edu Publishing &nbsp;·&nbsp; Ciudadanía Americana 2026–2027
+</footer>
+
+<script>
+const ALL_CARDS = [
+  { id:1, is6520:false, qEn:"What is the form of government of the United States?", qEs:"¿Cuál es la forma de gobierno?", aEn:"Republic", aEs:"República" },
+  { id:2, is6520:true,  qEn:"What is the supreme law of the land?", qEs:"¿Cuál es la ley suprema del país?", aEn:"(U.S.) Constitution", aEs:"La Constitución" },
+  { id:3, is6520:false, qEn:"Name one thing the U.S. Constitution does.", qEs:"Mencione una cosa que hace la Constitución.", aEn:"Forms the government / Protects rights of the people", aEs:"Establece el gobierno / Protege los derechos del pueblo" },
+  { id:4, is6520:false, qEn:'"We the People" — What does that mean?', qEs:'"We the People" — ¿Qué significa?', aEn:"Self-government / Popular sovereignty", aEs:"Autogobierno / Soberanía popular" },
+  { id:5, is6520:false, qEn:"How are changes made to the U.S. Constitution?", qEs:"¿Cómo se hacen cambios a la Constitución?", aEn:"Amendments", aEs:"Enmiendas" },
+  { id:6, is6520:false, qEn:"What does the Bill of Rights protect?", qEs:"¿Qué protege la Carta de Derechos?", aEn:"(The basic) rights of Americans", aEs:"Los derechos básicos de los estadounidenses" },
+  { id:7, is6520:true,  qEn:"How many amendments does the Constitution have?", qEs:"¿Cuántas enmiendas tiene la Constitución?", aEn:"Twenty-seven (27)", aEs:"Veintisiete (27)" },
+  { id:8, is6520:false, qEn:"Why is the Declaration of Independence important?", qEs:"¿Por qué es importante la Declaración?", aEn:"Says America is free from Britain / All people created equal", aEs:"Dice que EE.UU. es libre / Todas las personas son iguales" },
+  { id:9, is6520:false, qEn:"What founding document said the colonies were free from Britain?", qEs:"¿Qué documento dijo que las colonias eran libres?", aEn:"Declaration of Independence", aEs:"Declaración de Independencia" },
+  { id:10, is6520:false, qEn:"Name two ideas in the Declaration of Independence.", qEs:"Mencione dos ideas de la Declaración.", aEn:"Equality / Liberty / Natural rights", aEs:"Igualdad / Libertad / Derechos naturales" },
+  { id:11, is6520:false, qEn:'What does "the rule of law" mean?', qEs:'¿Qué significa "el estado de derecho"?', aEn:"Everyone must follow the law / No one is above the law", aEs:"Todos deben obedecer la ley / Nadie está por encima de la ley" },
+  { id:12, is6520:false, qEn:"Name one document that influenced the Constitution.", qEs:"Mencione un documento que influyó en la Constitución.", aEn:"Declaration of Independence / Federalist Papers / Mayflower Compact", aEs:"Declaración de Independencia / Documentos Federalistas / Pacto del Mayflower" },
+  { id:13, is6520:false, qEn:"Why is the government divided into three branches?", qEs:"¿Por qué tres poderes separados?", aEn:"So one part does not become too powerful", aEs:"Para que ninguna parte se vuelva demasiado poderosa" },
+  { id:14, is6520:false, qEn:"Name the three branches of government.", qEs:"Mencione los tres poderes.", aEn:"Legislative, executive, and judicial", aEs:"Legislativo, ejecutivo y judicial" },
+  { id:15, is6520:true,  qEn:"Who is in charge of the executive branch?", qEs:"¿Quién está a cargo del poder ejecutivo?", aEn:"The President", aEs:"El Presidente" },
+  { id:16, is6520:true,  qEn:"Who makes federal laws?", qEs:"¿Quién hace las leyes federales?", aEn:"Congress", aEs:"El Congreso" },
+  { id:17, is6520:true,  qEn:"What are the two parts of Congress?", qEs:"¿Cuáles son las dos partes del Congreso?", aEn:"The Senate and House of Representatives", aEs:"El Senado y la Cámara de Representantes" },
+  { id:18, is6520:false, qEn:"How many U.S. Senators are there?", qEs:"¿Cuántos senadores hay?", aEn:"One hundred (100)", aEs:"Cien (100)" },
+  { id:19, is6520:false, qEn:"We elect a Senator for how many years?", qEs:"Elegimos a un senador por ¿cuántos años?", aEn:"Six (6)", aEs:"Seis (6)" },
+  { id:20, is6520:true,  qEn:"Who is one of your state's Senators now?", qEs:"¿Quién es uno de tus senadores?", aEn:"Answers will vary — visit senate.gov", aEs:"Consulta senate.gov" },
+  { id:21, is6520:false, qEn:"The House has how many voting members?", qEs:"¿Cuántos miembros con voto tiene la Cámara?", aEn:"Four hundred thirty-five (435)", aEs:"Cuatrocientos treinta y cinco (435)" },
+  { id:22, is6520:false, qEn:"We elect a Representative for how many years?", qEs:"Elegimos a un representante por ¿cuántos años?", aEn:"Two (2)", aEs:"Dos (2)" },
+  { id:23, is6520:false, qEn:"Name your U.S. Representative.", qEs:"Diga el nombre de su representante.", aEn:"Answers will vary — visit house.gov", aEs:"Consulta house.gov" },
+  { id:24, is6520:false, qEn:"Who does a U.S. Senator represent?", qEs:"¿A quién representa un senador?", aEn:"Citizens of their state", aEs:"A los ciudadanos de su estado" },
+  { id:25, is6520:false, qEn:"Why do some states have more Representatives?", qEs:"¿Por qué más representantes en algunos estados?", aEn:"(Because of) the state's population", aEs:"Por la población del estado" },
+  { id:26, is6520:true,  qEn:"The President is elected for how many years?", qEs:"¿Por cuántos años se elige al Presidente?", aEn:"Four (4)", aEs:"Cuatro (4)" },
+  { id:27, is6520:true,  qEn:"In what month do we vote for President?", qEs:"¿En qué mes votamos por Presidente?", aEn:"November", aEs:"Noviembre" },
+  { id:28, is6520:true,  qEn:"What is the name of the President now?", qEs:"¿Cómo se llama el Presidente?", aEn:"Visit uscis.gov/citizenship/testupdates", aEs:"Consulta uscis.gov/citizenship/testupdates" },
+  { id:29, is6520:false, qEn:"What is the name of the Vice President now?", qEs:"¿Cómo se llama el Vicepresidente?", aEn:"Visit uscis.gov/citizenship/testupdates", aEs:"Consulta uscis.gov/citizenship/testupdates" },
+  { id:30, is6520:true,  qEn:"If the President can no longer serve, who becomes President?", qEs:"Si el Presidente no puede servir, ¿quién lo reemplaza?", aEn:"The Vice President", aEs:"El Vicepresidente" },
+  { id:31, is6520:false, qEn:"If both President and VP can no longer serve, who becomes President?", qEs:"Si ni el Presidente ni el VP pueden servir, ¿quién asume?", aEn:"The Speaker of the House", aEs:"El Presidente de la Cámara" },
+  { id:32, is6520:true,  qEn:"Who is Commander in Chief of the military?", qEs:"¿Quién es el Comandante en Jefe?", aEn:"The President", aEs:"El Presidente" },
+  { id:33, is6520:false, qEn:"Who signs bills to become laws?", qEs:"¿Quién firma los proyectos de ley?", aEn:"The President", aEs:"El Presidente" },
+  { id:34, is6520:false, qEn:"Who vetoes bills?", qEs:"¿Quién veta los proyectos de ley?", aEn:"The President", aEs:"El Presidente" },
+  { id:35, is6520:false, qEn:"What does the President's Cabinet do?", qEs:"¿Qué hace el Gabinete?", aEn:"Advises the President", aEs:"Aconseja al Presidente" },
+  { id:36, is6520:false, qEn:"What are two Cabinet-level positions?", qEs:"Mencione dos cargos de Gabinete.", aEn:"Secretary of State / Secretary of Defense", aEs:"Secretario de Estado / Secretario de Defensa" },
+  { id:37, is6520:false, qEn:"The President can serve only two terms. Why?", qEs:"Solo dos mandatos. ¿Por qué?", aEn:"(Because of) the 22nd Amendment", aEs:"Por la Enmienda 22" },
+  { id:38, is6520:true,  qEn:"Who is the Speaker of the House now?", qEs:"¿Quién es el Presidente de la Cámara?", aEn:"Visit uscis.gov/citizenship/testupdates", aEs:"Consulta uscis.gov/citizenship/testupdates" },
+  { id:39, is6520:false, qEn:"What does the Speaker of the House do?", qEs:"¿Qué hace el Presidente de la Cámara?", aEn:"Presides over the House / Second in line after VP", aEs:"Preside la Cámara / Segundo en línea después del VP" },
+  { id:40, is6520:false, qEn:"How is a U.S. Senator elected?", qEs:"¿Cómo se elige a un senador?", aEn:"By the people (of the state)", aEs:"Por el pueblo (del estado)" },
+  { id:41, is6520:false, qEn:"Name one power of the President.", qEs:"Mencione un poder del Presidente.", aEn:"Signs bills / Vetoes bills / Commander in Chief / Makes treaties", aEs:"Firma leyes / Veta leyes / Comandante en Jefe / Firma tratados" },
+  { id:42, is6520:false, qEn:"What is one thing only the federal government can do?", qEs:"¿Qué puede hacer solo el gobierno federal?", aEn:"Print money / Declare war / Create an army / Make treaties", aEs:"Imprimir dinero / Declarar guerra / Crear ejército / Firmar tratados" },
+  { id:43, is6520:false, qEn:"What is one power of the states?", qEs:"Mencione un poder de los estados.", aEn:"Provide schooling / Provide police / Give driver's license", aEs:"Proveer educación / Policía / Licencias de conducir" },
+  { id:44, is6520:false, qEn:"What is the purpose of the 10th Amendment?", qEs:"¿Propósito de la Enmienda 10?", aEn:"Powers not given to federal gov. belong to states or people", aEs:"Poderes no otorgados al gobierno federal son de los estados o el pueblo" },
+  { id:45, is6520:true,  qEn:"Who is the Governor of your state now?", qEs:"¿Quién es el gobernador?", aEn:"Answers will vary", aEs:"Las respuestas varían" },
+  { id:46, is6520:true,  qEn:"What is the capital of your state?", qEs:"¿Cuál es la capital de tu estado?", aEn:"Answers will vary", aEs:"Las respuestas varían" },
+  { id:47, is6520:false, qEn:"What is the Electoral College?", qEs:"¿Qué es el Colegio Electoral?", aEn:"Decides who is elected president", aEs:"Decide quién es elegido presidente" },
+  { id:48, is6520:true,  qEn:"What are the two major political parties?", qEs:"¿Cuáles son los dos partidos principales?", aEn:"Democratic and Republican", aEs:"Demócrata y Republicano" },
+  { id:49, is6520:false, qEn:"What is the political party of the President now?", qEs:"¿Partido del Presidente actual?", aEn:"Visit uscis.gov/citizenship/testupdates", aEs:"Consulta uscis.gov/citizenship/testupdates" },
+  { id:50, is6520:false, qEn:"What is one part of the judicial branch?", qEs:"¿Una parte del poder judicial?", aEn:"Supreme Court / Federal Courts", aEs:"Corte Suprema / Tribunales federales" },
+  { id:51, is6520:false, qEn:"What does the judicial branch do?", qEs:"¿Qué hace el poder judicial?", aEn:"Reviews laws / Decides if law goes against Constitution", aEs:"Revisa leyes / Decide si viola la Constitución" },
+  { id:52, is6520:true,  qEn:"What is the highest court?", qEs:"¿Cuál es el tribunal más alto?", aEn:"Supreme Court", aEs:"La Corte Suprema" },
+  { id:53, is6520:false, qEn:"How many seats on the Supreme Court?", qEs:"¿Cuántos asientos en la Corte Suprema?", aEn:"Nine (9)", aEs:"Nueve (9)" },
+  { id:54, is6520:false, qEn:"How many justices needed to decide a case?", qEs:"¿Cuántos jueces para decidir?", aEn:"Five (5)", aEs:"Cinco (5)" },
+  { id:55, is6520:false, qEn:"How long do Supreme Court justices serve?", qEs:"¿Cuánto tiempo sirven?", aEn:"(For) life", aEs:"De por vida" },
+  { id:56, is6520:false, qEn:"Why do justices serve for life?", qEs:"¿Por qué sirven de por vida?", aEn:"To be independent (of politics)", aEs:"Para ser independientes de la política" },
+  { id:57, is6520:false, qEn:"Who is the Chief Justice now?", qEs:"¿Quién es el Presidente del Tribunal Supremo?", aEn:"Visit uscis.gov/citizenship/testupdates", aEs:"Consulta uscis.gov/citizenship/testupdates" },
+  { id:58, is6520:false, qEn:"Name one power only for the federal government.", qEs:"Un poder exclusivo del gobierno federal.", aEn:"Print money / Declare war / Create an army", aEs:"Imprimir dinero / Declarar guerra / Crear ejército" },
+  { id:59, is6520:false, qEn:"Name one power only for the states.", qEs:"Un poder exclusivo de los estados.", aEn:"Provide schooling / Police / Driver's license", aEs:"Educación / Policía / Licencias de conducir" },
+  { id:60, is6520:false, qEn:"Purpose of the 10th Amendment?", qEs:"¿Propósito de la Enmienda 10?", aEn:"Powers not given to federal gov. belong to states or people", aEs:"Poderes no otorgados pertenecen a los estados o al pueblo" },
+  { id:61, is6520:false, qEn:"Who is the Governor of your state now?", qEs:"¿Quién es el gobernador?", aEn:"Answers will vary", aEs:"Las respuestas varían" },
+  { id:62, is6520:true,  qEn:"What is the capital of your state?", qEs:"¿Capital de tu estado?", aEn:"Answers will vary", aEs:"Las respuestas varían" },
+  { id:63, is6520:false, qEn:"Name one amendment about who can vote.", qEs:"Una enmienda sobre quién puede votar.", aEn:"Citizens 18+ can vote / No poll tax / Any citizen can vote", aEs:"Ciudadanos 18+ / Sin impuesto / Cualquier ciudadano" },
+  { id:64, is6520:false, qEn:"Who can vote, run for office, and serve on a jury?", qEs:"¿Quién puede votar, postularse y ser jurado?", aEn:"U.S. citizens", aEs:"Ciudadanos de EE.UU." },
+  { id:65, is6520:false, qEn:"What are three rights of everyone in the U.S.?", qEs:"Tres derechos de todos en EE.UU.", aEn:"Freedom of speech / Religion / Assembly", aEs:"Libertad de expresión / Religión / Reunión" },
+  { id:66, is6520:false, qEn:"What do we show loyalty to with the Pledge of Allegiance?", qEs:"¿A qué mostramos lealtad?", aEn:"The United States / The flag", aEs:"A EE.UU. / A la bandera" },
+  { id:67, is6520:false, qEn:"Name two promises in the Oath of Allegiance.", qEs:"Dos promesas del Juramento de Lealtad.", aEn:"Defend Constitution / Obey laws / Be loyal to U.S.", aEs:"Defender Constitución / Obedecer leyes / Ser leal" },
+  { id:68, is6520:false, qEn:"How can people become U.S. citizens?", qEs:"¿Cómo hacerse ciudadano?", aEn:"Be born in U.S. / Naturalize / Derive citizenship", aEs:"Nacer en EE.UU. / Naturalizarse / Derivar ciudadanía" },
+  { id:69, is6520:false, qEn:"Name two examples of civic participation.", qEs:"Dos ejemplos de participación cívica.", aEn:"Vote / Run for office / Join a political party", aEs:"Votar / Postularse / Unirse a un partido" },
+  { id:70, is6520:false, qEn:"One way to fulfill duty to your country?", qEs:"¿Cómo cumplir el deber con el país?", aEn:"Vote / Pay taxes / Obey the law / Serve in military", aEs:"Votar / Pagar impuestos / Obedecer la ley / Servir en fuerzas armadas" },
+  { id:71, is6520:false, qEn:"Why pay federal taxes?", qEs:"¿Por qué pagar impuestos federales?", aEn:"Required by law / Fund the federal government / Civic duty", aEs:"Obligatorio por ley / Financiar el gobierno / Deber cívico" },
+  { id:72, is6520:false, qEn:"Why register for Selective Service (men 18–25)?", qEs:"¿Por qué registrarse en el Servicio Selectivo?", aEn:"Required by law / Civic duty", aEs:"Obligatorio por ley / Deber cívico" },
+  { id:73, is6520:false, qEn:"Why did colonists come to America?", qEs:"¿Por qué vinieron los colonos?", aEn:"Freedom / Religious freedom / Economic opportunity", aEs:"Libertad / Libertad religiosa / Oportunidad económica" },
+  { id:74, is6520:true,  qEn:"Who lived in America before the Europeans?", qEs:"¿Quiénes vivían antes de los europeos?", aEn:"American Indians / Native Americans", aEs:"Indígenas americanos / Nativos americanos" },
+  { id:75, is6520:false, qEn:"What group was taken and sold as slaves?", qEs:"¿Qué grupo fue vendido como esclavo?", aEn:"Africans / People from Africa", aEs:"Africanos / Personas de África" },
+  { id:76, is6520:false, qEn:"What war to win independence from Britain?", qEs:"¿Qué guerra para la independencia?", aEn:"American Revolution / Revolutionary War", aEs:"Revolución Americana / Guerra Revolucionaria" },
+  { id:77, is6520:false, qEn:"One reason Americans declared independence?", qEs:"Una razón de la independencia.", aEn:"High taxes / Taxation without representation / No self-government", aEs:"Impuestos altos / Sin representación / Sin autogobierno" },
+  { id:78, is6520:true,  qEn:"Who wrote the Declaration of Independence?", qEs:"¿Quién escribió la Declaración?", aEn:"(Thomas) Jefferson", aEs:"(Thomas) Jefferson" },
+  { id:79, is6520:true,  qEn:"When was the Declaration adopted?", qEs:"¿Cuándo se adoptó la Declaración?", aEn:"July 4, 1776", aEs:"4 de julio de 1776" },
+  { id:80, is6520:false, qEn:"Name one event of the American Revolution.", qEs:"Un evento de la Revolución.", aEn:"Bunker Hill / Saratoga / Valley Forge / Yorktown", aEs:"Bunker Hill / Saratoga / Valley Forge / Yorktown" },
+  { id:81, is6520:false, qEn:"Name five of the 13 original states.", qEs:"Mencione cinco estados originales.", aEn:"(Any 5: NH, MA, RI, CT, NY, NJ, PA, DE, MD, VA, NC, SC, GA)", aEs:"(Cualquier 5 de los 13 estados originales)" },
+  { id:82, is6520:false, qEn:"What document was written in 1787?", qEs:"¿Qué documento en 1787?", aEn:"(U.S.) Constitution", aEs:"La Constitución" },
+  { id:83, is6520:false, qEn:"Name one writer of the Federalist Papers.", qEs:"Un autor de los Documentos Federalistas.", aEn:"Madison / Hamilton / Jay / Publius", aEs:"Madison / Hamilton / Jay / Publius" },
+  { id:84, is6520:false, qEn:"Why were the Federalist Papers important?", qEs:"¿Por qué fueron importantes?", aEn:"Helped people understand the Constitution", aEs:"Ayudaron a entender la Constitución" },
+  { id:85, is6520:false, qEn:"Benjamin Franklin — name one thing.", qEs:"Benjamin Franklin — mencione una cosa.", aEn:"Inventor / U.S. diplomat / First Postmaster General", aEs:"Inventor / Diplomático / Primer Director de Correos" },
+  { id:86, is6520:true,  qEn:'George Washington — name one thing.', qEs:"George Washington — mencione una cosa.", aEn:'"Father of Our Country" / First President', aEs:'"Padre de Nuestra Nación" / Primer Presidente' },
+  { id:87, is6520:false, qEn:"Thomas Jefferson — name one thing.", qEs:"Thomas Jefferson — mencione una cosa.", aEn:"Wrote Declaration of Independence / Third President", aEs:"Escribió la Declaración / Tercer Presidente" },
+  { id:88, is6520:false, qEn:"James Madison — name one thing.", qEs:"James Madison — mencione una cosa.", aEn:'"Father of the Constitution" / Fourth President', aEs:'"Padre de la Constitución" / Cuarto Presidente' },
+  { id:89, is6520:false, qEn:"Alexander Hamilton — name one thing.", qEs:"Alexander Hamilton — mencione una cosa.", aEn:"First Secretary of the Treasury / Federalist Papers writer", aEs:"Primer Secretario del Tesoro / Autor de Documentos Federalistas" },
+  { id:90, is6520:false, qEn:"What territory bought from France in 1803?", qEs:"¿Qué territorio compró a Francia en 1803?", aEn:"Louisiana Territory", aEs:"Territorio de Luisiana" },
+  { id:91, is6520:false, qEn:"Name one war in the 1800s.", qEs:"Una guerra del siglo XIX.", aEn:"War of 1812 / Civil War / Mexican-American War", aEs:"Guerra de 1812 / Guerra Civil / Guerra México-Americana" },
+  { id:92, is6520:false, qEn:"Name the war between North and South.", qEs:"La guerra entre Norte y Sur.", aEn:"The Civil War", aEs:"La Guerra Civil" },
+  { id:93, is6520:false, qEn:"Name one event of the Civil War.", qEs:"Un evento de la Guerra Civil.", aEn:"Fort Sumter / Emancipation Proclamation / Gettysburg / Appomattox", aEs:"Fort Sumter / Proclamación de Emancipación / Gettysburg / Appomattox" },
+  { id:94, is6520:true,  qEn:"Abraham Lincoln — name one thing.", qEs:"Abraham Lincoln — mencione una cosa.", aEn:"Freed the slaves / Saved the Union / Led U.S. during Civil War", aEs:"Liberó esclavos / Salvó la Unión / Lideró durante la Guerra Civil" },
+  { id:95, is6520:false, qEn:"What war ended slavery?", qEs:"¿Qué guerra terminó con la esclavitud?", aEn:"The Civil War", aEs:"La Guerra Civil" },
+  { id:96, is6520:false, qEn:"What did the Emancipation Proclamation do?", qEs:"¿Qué hizo la Proclamación de Emancipación?", aEn:"Freed the slaves", aEs:"Liberó a los esclavos" },
+  { id:97, is6520:false, qEn:"What amendment: born/naturalized in U.S. = citizen?", qEs:"¿Enmienda: nacido/naturalizado = ciudadano?", aEn:"14th Amendment", aEs:"Enmienda 14" },
+  { id:98, is6520:false, qEn:"Name one leader of women's rights (1800s).", qEs:"Un líder del movimiento de derechos de la mujer.", aEn:"Susan B. Anthony / Elizabeth Cady Stanton / Sojourner Truth", aEs:"Susan B. Anthony / Elizabeth Cady Stanton / Sojourner Truth" },
+  { id:99, is6520:false, qEn:"Name one war in the 1900s.", qEs:"Una guerra del siglo XX.", aEn:"WWI / WWII / Korean War / Vietnam War / Gulf War", aEs:"Primera/Segunda Guerra Mundial / Corea / Vietnam / Golfo" },
+  { id:100, is6520:false, qEn:"Why did U.S. enter WWI?", qEs:"¿Por qué entró en la Primera Guerra Mundial?", aEn:"Germany attacked U.S. ships / Support Allied Powers", aEs:"Alemania atacó barcos de EE.UU. / Apoyar a los Aliados" },
+  { id:101, is6520:false, qEn:"When was WWI?", qEs:"¿Cuándo fue la Primera Guerra Mundial?", aEn:"1914–1918", aEs:"1914–1918" },
+  { id:102, is6520:false, qEn:"Eisenhower — name one thing.", qEs:"Eisenhower — mencione una cosa.", aEn:"General during WWII / 34th President", aEs:"General en la WWII / Presidente 34" },
+  { id:103, is6520:false, qEn:"Who did U.S. fight in WWII?", qEs:"¿Contra quién en la WWII?", aEn:"Japan, Germany, and Italy", aEs:"Japón, Alemania e Italia" },
+  { id:104, is6520:false, qEn:"When was WWII?", qEs:"¿Cuándo fue la Segunda Guerra Mundial?", aEn:"1939–1945", aEs:"1939–1945" },
+  { id:105, is6520:false, qEn:"Main concern during Cold War?", qEs:"¿Preocupación principal en la Guerra Fría?", aEn:"Communism", aEs:"Comunismo" },
+  { id:106, is6520:true,  qEn:"Martin Luther King, Jr. — name one thing.", qEs:"MLK Jr. — mencione una cosa.", aEn:"Fought for civil rights / Worked for equality", aEs:"Luchó por derechos civiles / Trabajó por la igualdad" },
+  { id:107, is6520:false, qEn:"What happened on September 11, 2001?", qEs:"¿Qué pasó el 11-S?", aEn:"Terrorists attacked the United States", aEs:"Terroristas atacaron los Estados Unidos" },
+  { id:108, is6520:false, qEn:"Name one military conflict after 9/11.", qEs:"Un conflicto militar después del 11-S.", aEn:"(War in) Afghanistan / (War in) Iraq", aEs:"(Guerra en) Afganistán / (Guerra en) Irak" },
+  { id:109, is6520:false, qEn:"Name one American Indian tribe.", qEs:"Una tribu indígena americana.", aEn:"Cherokee / Navajo / Sioux / Apache / Pueblo", aEs:"Cherokee / Navajo / Sioux / Apache / Pueblo" },
+  { id:110, is6520:false, qEn:"Name one American innovation.", qEs:"Una innovación americana.", aEn:"Light bulb / Airplane / Assembly line / Landing on moon", aEs:"Bombilla / Avión / Línea de ensamblaje / Aterrizaje lunar" },
+  { id:111, is6520:true,  qEn:"What is the capital of the United States?", qEs:"¿Capital de EE.UU.?", aEn:"Washington, D.C.", aEs:"Washington, D.C." },
+  { id:112, is6520:true,  qEn:"Where is the Statue of Liberty?", qEs:"¿Dónde está la Estatua de la Libertad?", aEn:"New York (Harbor) / Liberty Island", aEs:"Puerto de Nueva York / Isla de la Libertad" },
+  { id:113, is6520:false, qEn:"Why does the flag have 13 stripes?", qEs:"¿Por qué 13 franjas?", aEn:"13 original colonies", aEs:"13 colonias originales" },
+  { id:114, is6520:false, qEn:"Why does the flag have 50 stars?", qEs:"¿Por qué 50 estrellas?", aEn:"One star for each state / 50 states", aEs:"Una estrella por estado / 50 estados" },
+  { id:115, is6520:false, qEn:"What is the national anthem?", qEs:"¿Cómo se llama el himno?", aEn:"The Star-Spangled Banner", aEs:"The Star-Spangled Banner" },
+  { id:116, is6520:false, qEn:'"E Pluribus Unum" — what does it mean?', qEs:'"E Pluribus Unum" — ¿qué significa?', aEn:"Out of many, one", aEs:"De muchos, uno" },
+  { id:117, is6520:true,  qEn:"What is Independence Day?", qEs:"¿Qué es el Día de la Independencia?", aEn:"Holiday to celebrate U.S. independence from Britain", aEs:"Fiesta para celebrar la independencia de Gran Bretaña" },
+  { id:118, is6520:true,  qEn:"Name three national U.S. holidays.", qEs:"Tres fiestas nacionales.", aEn:"Independence Day / Thanksgiving / Christmas (or any 3)", aEs:"Día de la Independencia / Acción de Gracias / Navidad (o cualquier 3)" },
+  { id:119, is6520:false, qEn:"What is Memorial Day?", qEs:"¿Qué es Memorial Day?", aEn:"Holiday to honor soldiers who died in service", aEs:"Honrar soldados que murieron en servicio" },
+  { id:120, is6520:false, qEn:"What is Veterans Day?", qEs:"¿Qué es Veterans Day?", aEn:"Holiday to honor people who served in military", aEs:"Honrar a quienes sirvieron en las fuerzas armadas" },
+  { id:121, is6520:false, qEn:"Two oceans that border the U.S.?", qEs:"¿Dos océanos que bordean EE.UU.?", aEn:"Pacific and Atlantic", aEs:"Pacífico y Atlántico" },
+  { id:122, is6520:false, qEn:"Name two rivers in the U.S.", qEs:"Dos ríos de EE.UU.", aEn:"Mississippi / Missouri / Ohio / Colorado / Rio Grande", aEs:"Misisipi / Misuri / Ohio / Colorado / Río Bravo" },
+  { id:123, is6520:false, qEn:"Ocean on the West Coast?", qEs:"¿Océano en la costa oeste?", aEn:"Pacific (Ocean)", aEs:"(Océano) Pacífico" },
+  { id:124, is6520:false, qEn:"Ocean on the East Coast?", qEs:"¿Océano en la costa este?", aEn:"Atlantic (Ocean)", aEs:"(Océano) Atlántico" },
+  { id:125, is6520:false, qEn:"Name two states that border Canada.", qEs:"Dos estados que limitan con Canadá.", aEn:"(Any 2: ME, NH, VT, NY, PA, OH, MI, MN, ND, MT, ID, WA, AK)", aEs:"(Cualquier 2 de los estados fronterizos)" },
+  { id:126, is6520:false, qEn:"Name two states that border Mexico.", qEs:"Dos estados que limitan con México.", aEn:"California / Arizona / New Mexico / Texas", aEs:"California / Arizona / Nuevo México / Texas" },
+  { id:127, is6520:false, qEn:"Longest river in the U.S.?", qEs:"¿Río más largo de EE.UU.?", aEn:"Missouri (River)", aEs:"(Río) Misuri" },
+  { id:128, is6520:false, qEn:"Largest country in North America?", qEs:"¿País más grande de América del Norte?", aEn:"Canada", aEs:"Canadá" },
+];
+
+let deck = [...ALL_CARDS];
+let current = 0;
+let isFlipped = false;
+let only6520 = false;
+
+function buildDeck() {
+  deck = only6520 ? ALL_CARDS.filter(c => c.is6520) : [...ALL_CARDS];
+  current = 0;
+  isFlipped = false;
+  document.getElementById('cardScene').classList.remove('flipped');
+  render();
+}
+
+function render() {
+  const card = deck[current];
+  document.getElementById('cardNum').textContent = '#' + card.id;
+  document.getElementById('cardNumBack').textContent = '#' + card.id;
+  document.getElementById('starBadge').style.display = card.is6520 ? 'inline-block' : 'none';
+  document.getElementById('questionEn').textContent = card.qEn;
+  document.getElementById('questionEs').textContent = card.qEs;
+  document.getElementById('answerEn').textContent = card.aEn;
+  document.getElementById('answerEs').textContent = card.aEs;
+
+  document.getElementById('progressText').textContent = (current + 1) + ' / ' + deck.length;
+  document.getElementById('progressBar').style.width = ((current + 1) / deck.length * 100) + '%';
+  document.getElementById('btnPrev').disabled = current === 0;
+  document.getElementById('btnNext').disabled = current === deck.length - 1;
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('cardScene').classList.toggle('flipped', isFlipped);
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= deck.length) return;
+  current = next;
+  isFlipped = false;
+  document.getElementById('cardScene').classList.remove('flipped');
+  render();
+}
+
+function shuffle() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  current = 0;
+  isFlipped = false;
+  document.getElementById('cardScene').classList.remove('flipped');
+  render();
+}
+
+function toggle6520() {
+  only6520 = !only6520;
+  document.getElementById('btn6520').classList.toggle('active', only6520);
+  buildDeck();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') navigate(1);
+  else if (e.key === 'ArrowLeft') navigate(-1);
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+// Init
+render();
+</script>
+</body>
+</html>
